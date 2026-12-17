@@ -22,4 +22,19 @@ public class CourseBusinessTest
         //Then
         assertEquals(quantidadeEsperadaDeCursosRelacionadosASpring, filteredCourses.size());
     }
+
+    @Test
+    void testCoursesRelatedToSpring_When_UsingAFooBarStudent()
+    {
+        //Given
+        final int quantidadeEsperadaDeCursosRelacionadosASpring = 0;
+        CourseService stubService = new CourseServiceStub();
+        CourseBusiness business = new CourseBusiness(stubService);
+
+        //When
+        var filteredCourses = business.retrieveCoursesRelatedToSpring("Foo Bar");
+
+        //Then
+        assertEquals(quantidadeEsperadaDeCursosRelacionadosASpring, filteredCourses.size());
+    }
 }
