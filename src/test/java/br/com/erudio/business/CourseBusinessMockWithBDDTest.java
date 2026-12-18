@@ -2,6 +2,7 @@ package br.com.erudio.business;
 
 import br.com.erudio.service.CourseService;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
@@ -11,6 +12,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.mockito.BDDMockito.given;
 import static org.hamcrest.Matchers.*;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 public class CourseBusinessMockWithBDDTest
 {
@@ -52,5 +54,22 @@ public class CourseBusinessMockWithBDDTest
 
         //Then
         assertThat(filteredCourses.size(), is(quantidadeEsperadaDeCursosRelacionadosASpring));
+    }
+
+    @Test
+    @DisplayName("Delete courses not related to Spring using mockito should call method deleteCourse")
+    void testDeleteCoursesNotRelatedToSpring_UsingMockitoVerify_Should_CallMethod_deleteCourse()
+    {
+        //Given
+        final int quantidadeEsperadaDeCursosRelacionadosASpring = 4;
+
+        given(mockService.retrieveCourses("Leandro"))
+            .willReturn(expectedCourses);
+
+        //When
+        business.deleteCoursesNotRelatedToSpring("Leandro");
+
+        //Then
+        verify(mockService).deleteCourse("Agile Desmistificado com Scrum, XP, Kanban e Trello");
     }
 }
