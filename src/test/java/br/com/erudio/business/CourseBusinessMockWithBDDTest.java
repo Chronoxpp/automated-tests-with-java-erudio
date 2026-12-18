@@ -4,6 +4,7 @@ import br.com.erudio.service.CourseService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 
 import java.util.Arrays;
 import java.util.List;
@@ -75,14 +76,23 @@ public class CourseBusinessMockWithBDDTest
     }
 
     @Test
-    @DisplayName("Delete courses not related to Spring using mockito should call method deleteCourse V2")
-    void testDeleteCoursesNotRelatedToSpring_UsingMockitoVerify_Should_CallMethod_deleteCourseV2()
+    @DisplayName("Delete courses not related to Spring capturing arguments should call method deleteCourse V2")
+    void testDeleteCoursesNotRelatedToSpring_CapturingArguments_Should_CallMethod_deleteCourseV2()
     {
         //Given
+        String agileCourse = "Agile Desmistificado com Scrum, XP, Kanban e Trello";
+
         final int quantidadeEsperadaDeCursosRelacionadosASpring = 4;
+
+        expectedCourses = Arrays.asList(
+            "Agile Desmistificado com Scrum, XP, Kanban e Trello",
+            "REST API's RESTFul do 0 à AWS com Spring Boot 3 Java e Docker"
+        );
 
         given(mockService.retrieveCourses("Leandro"))
             .willReturn(expectedCourses);
+
+        ArgumentCaptor<String> argumentCaptor = ArgumentCaptor.forClass(String.class);
 
         //When
         business.deleteCoursesNotRelatedToSpring("Leandro");
@@ -90,10 +100,7 @@ public class CourseBusinessMockWithBDDTest
         //Then
         then(mockService)
             .should()
-                .deleteCourse("Agile Desmistificado com Scrum, XP, Kanban e Trello");
-
-        then(mockService)
-            .should(never())
-                .deleteCourse("REST API's RESTFul do 0 à AWS com Spring Boot 3 Java e Docker");
+                .deleteCourse(argumentCaptor.capture());
+        assertThat(argumentCaptor.getValue(), is(agileCourse));
     }
 }
