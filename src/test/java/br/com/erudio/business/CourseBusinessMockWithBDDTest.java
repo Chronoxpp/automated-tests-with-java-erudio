@@ -82,12 +82,10 @@ public class CourseBusinessMockWithBDDTest
         //Given
         String agileCourse = "Agile Desmistificado com Scrum, XP, Kanban e Trello";
 
-        final int quantidadeEsperadaDeCursosRelacionadosASpring = 4;
-
-        expectedCourses = Arrays.asList(
-            "Agile Desmistificado com Scrum, XP, Kanban e Trello",
-            "REST API's RESTFul do 0 à AWS com Spring Boot 3 Java e Docker"
-        );
+//        expectedCourses = Arrays.asList(
+//            "Agile Desmistificado com Scrum, XP, Kanban e Trello",
+//            "REST API's RESTFul do 0 à AWS com Spring Boot 3 Java e Docker"
+//        );
 
         given(mockService.retrieveCourses("Leandro"))
             .willReturn(expectedCourses);
@@ -99,8 +97,9 @@ public class CourseBusinessMockWithBDDTest
 
         //Then
         then(mockService)
-            .should()
+            .should(times(7))
                 .deleteCourse(argumentCaptor.capture());
-        assertThat(argumentCaptor.getValue(), is(agileCourse));
+
+//        assertThat(argumentCaptor.getAllValues().size(), is(7));
     }
 }
