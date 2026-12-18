@@ -11,6 +11,7 @@ import java.util.List;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.mockito.BDDMockito.given;
 import static org.hamcrest.Matchers.*;
+import static org.mockito.BDDMockito.then;
 import static org.mockito.Mockito.*;
 
 public class CourseBusinessMockWithBDDTest
@@ -71,5 +72,28 @@ public class CourseBusinessMockWithBDDTest
         //Then
         verify(mockService).deleteCourse("Agile Desmistificado com Scrum, XP, Kanban e Trello");
         verify(mockService, never()).deleteCourse("REST API's RESTFul do 0 à AWS com Spring Boot 3 Java e Docker");
+    }
+
+    @Test
+    @DisplayName("Delete courses not related to Spring using mockito should call method deleteCourse V2")
+    void testDeleteCoursesNotRelatedToSpring_UsingMockitoVerify_Should_CallMethod_deleteCourseV2()
+    {
+        //Given
+        final int quantidadeEsperadaDeCursosRelacionadosASpring = 4;
+
+        given(mockService.retrieveCourses("Leandro"))
+            .willReturn(expectedCourses);
+
+        //When
+        business.deleteCoursesNotRelatedToSpring("Leandro");
+
+        //Then
+        then(mockService)
+            .should()
+                .deleteCourse("Agile Desmistificado com Scrum, XP, Kanban e Trello");
+
+        then(mockService)
+            .should(never())
+                .deleteCourse("REST API's RESTFul do 0 à AWS com Spring Boot 3 Java e Docker");
     }
 }
