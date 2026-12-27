@@ -1,4 +1,4 @@
-package br.com.erudio.mockito;
+package br.com.erudio.mockito.services;
 
 import java.time.LocalDateTime;
 

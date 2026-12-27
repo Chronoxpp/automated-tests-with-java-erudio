@@ -1,7 +1,6 @@
 package br.com.erudio.business;
 
 import br.com.erudio.service.CourseService;
-import br.com.erudio.service.stubs.CourseServiceStub;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
